@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6834526241041119" crossorigin="anonymous"></script>
+    
+    <meta name="google-site-verification" content="-z9DAPzX-Yzd8hPw-wDCrYLW13maGYRSDCWd1o9ifd8" />
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Word Counter - WordPilot</title>
+    <meta name="description" content="Free online Word Counter tool. Count words and characters in real-time. Autosave included.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* TEMA LUXURY GOLD (KONSISTEN) */
+        :root {
+            --bg-dark: #050505; --bg-card: #0F0F0F;
+            --gold: #D4AF37; --text-silver: #E0E0E0; --border: #333;
+        }
+
+        body { font-family: 'Inter', sans-serif; background: var(--bg-dark); color: var(--text-silver); margin: 0; display: flex; flex-direction: column; min-height: 100vh; }
+
+        /* HEADER FIX (Sama di semua halaman) */
+        header { 
+            padding: 25px 5%; border-bottom: 1px solid var(--border); 
+            display: flex; justify-content: space-between; align-items: center; 
+            background: #080808; position: sticky; top: 0; z-index: 100;
+        }
+        .logo { 
+            font-weight: 800; font-size: 1.5rem; color: #fff; text-decoration: none; 
+            display: flex; align-items: center; gap: 10px; text-transform: uppercase; 
+        }
+        .logo span { color: var(--gold); font-size: 1.2em; } 
+
+        nav { display: flex; gap: 20px; }
+        nav a { color: #888; text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: 0.3s; }
+        nav a:hover { color: var(--gold); }
+
+        /* CONTAINER */
+        .container { max-width: 900px; margin: 40px auto; padding: 20px; width: 90%; flex: 1; }
+        h1 { text-align: center; color: var(--gold); margin-bottom: 10px; font-size: 2.5rem; }
+        p.subtitle { text-align: center; color: #888; margin-bottom: 30px; }
+
+        /* EDITOR WRAPPER */
+        .editor-wrapper {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+            overflow: hidden; margin-bottom: 20px;
+        }
+        
+        .stats-bar {
+            background: #151515; padding: 15px 20px; border-bottom: 1px solid var(--border);
+            display: flex; gap: 20px; font-weight: 600; color: #ccc;
+        }
+        .stat-val { color: var(--gold); margin-right: 5px; font-size: 1.2rem; }
+
+        textarea {
+            width: 100%; height: 350px; background: transparent; border: none;
+            padding: 20px; color: #fff; font-size: 1.1rem; font-family: inherit;
+            box-sizing: border-box; resize: vertical; margin-bottom: 0; display: block;
+        }
+        textarea:focus { outline: none; }
+
+        .btn-group {
+            padding: 15px; border-top: 1px solid var(--border); background: #111;
+            display: flex; gap: 10px;
+        }
+
+        button {
+            padding: 12px 24px; background: #1a1a1a; border: 1px solid var(--border); color: #ccc;
+            border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.3s;
+        }
+        button:hover { border-color: var(--gold); color: var(--gold); }
+        button.primary { background: var(--gold); color: #000; border: none; }
+        button.primary:hover { opacity: 0.9; }
+
+        /* SEO CONTENT */
+        .seo-content {
+            margin-top: 50px; padding: 30px; background: #0a0a0a; border: 1px solid #222; border-radius: 12px;
+        }
+        .seo-content h2 { color: var(--gold); font-size: 1.5rem; margin-top: 0; }
+        .seo-content p, .seo-content li { color: #ccc; font-size: 1rem; line-height: 1.6; margin-bottom: 15px; }
+
+        /* FOOTER */
+        footer { text-align: center; padding: 50px 20px; border-top: 1px solid var(--border); margin-top: auto; font-size: 0.9rem; color: #666; background: #020202; }
+        .footer-links { display: flex; justify-content: center; gap: 30px; margin-bottom: 20px; }
+        .footer-links a { color: #888; text-decoration: none; transition: 0.3s; }
+        .footer-links a:hover { color: var(--gold); }
+        
+        /* MOBILE FIX */
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 15px; }
+            nav { display: flex; flex-wrap: wrap; justify-content: center; } 
+            h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo"><span>▲</span> WordPilot</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="counter.html">Word Counter</a>
+        <a href="case.html">Case Converter</a>
+        <a href="lorem.html">Lorem Ipsum</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h1>Word Counter</h1>
+    <p class="subtitle">Real-time writing statistics. Autosave enabled.</p>
+
+    <div class="editor-wrapper">
+        <div class="stats-bar">
+            <div><span id="words" class="stat-val">0</span> Words</div>
+            <div><span id="chars" class="stat-val">0</span> Characters</div>
+        </div>
+        
+        <textarea id="inputText" placeholder="Start typing or paste your text here..." oninput="countStats()"></textarea>
+        
+        <div class="btn-group">
+            <button class="primary" onclick="copyText()">Copy Text</button>
+            <button onclick="clearText()">Clear Text</button>
+        </div>
+    </div>
+
+    <section class="seo-content">
+        <h2>About This Word Counter</h2>
+        <p>WordPilot's Word Counter is a free tool designed for writers, students, and professionals. It counts words and characters instantly as you type.</p>
+        <ul>
+            <li><strong>Autosave:</strong> Your text is saved in your browser, so you won't lose it if you close the tab.</li>
+            <li><strong>Privacy:</strong> All processing is done on your device. We do not store your text.</li>
+            <li><strong>Accuracy:</strong> Perfect for checking tweet length (280 chars) or essay word limits.</li>
+        </ul>
+    </section>
+</div>
+
+<footer>
+    <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="contact.html">Contact Us</a>
+    </div>
+    &copy; 2025 WordPilot. Part of Codenify App Ecosystem.
+</footer>
+
+<script>
+    const input = document.getElementById('inputText');
+    const wordsEl = document.getElementById('words');
+    const charsEl = document.getElementById('chars');
+
+    // Load Autosave
+    if(localStorage.getItem('wp_text')) {
+        input.value = localStorage.getItem('wp_text');
+        countStats();
+    }
+
+    function countStats() {
+        let text = input.value;
+        localStorage.setItem('wp_text', text); 
+        charsEl.innerText = text.length;
+        let words = text.trim().split(/\s+/).filter(w => w.length > 0).length;
+        wordsEl.innerText = words;
+    }
+
+    function copyText() {
+        input.select();
+        navigator.clipboard.writeText(input.value);
+        alert("Text Copied!");
+    }
+
+    function clearText() {
+        if(confirm("Clear text?")) {
+            input.value = "";
+            countStats();
+            localStorage.removeItem('wp_text');
+        }
+    }
+</script>
+
+</body>
+</html>

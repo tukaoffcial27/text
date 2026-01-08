@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6834526241041119" crossorigin="anonymous"></script>
+    
+    <meta name="google-site-verification" content="-z9DAPzX-Yzd8HpW-wDcRYLW13maGYRSDCWd1o9ifd8" />
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Converter - WordPilot</title>
+    <meta name="description" content="Convert text to Uppercase, Lowercase, Title Case, and Sentence Case instantly.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* TEMA LUXURY GOLD */
+        :root {
+            --bg-dark: #050505; --bg-card: #0F0F0F;
+            --gold: #D4AF37; --text-silver: #E0E0E0; --border: #333;
+        }
+
+        body { font-family: 'Inter', sans-serif; background: var(--bg-dark); color: var(--text-silver); margin: 0; display: flex; flex-direction: column; min-height: 100vh; }
+
+        /* HEADER & NAV */
+        header { 
+            padding: 25px 5%; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: #080808; 
+        }
+        .logo { 
+            font-weight: 800; font-size: 1.5rem; color: #fff; text-decoration: none; 
+            display: flex; align-items: center; gap: 10px; text-transform: uppercase; 
+        }
+        .logo span { color: var(--gold); font-size: 1.2em; } 
+
+        nav { display: flex; gap: 20px; }
+        nav a { color: #888; text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: 0.3s; }
+        nav a:hover { color: var(--gold); }
+
+        /* TOOL CONTAINER */
+        .container { max-width: 900px; margin: 40px auto; padding: 20px; width: 90%; flex: 1; }
+        h1 { text-align: center; color: var(--gold); margin-bottom: 10px; font-size: 2.5rem; }
+        p.subtitle { text-align: center; color: #888; margin-bottom: 30px; }
+
+        textarea {
+            width: 100%; height: 300px; background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 12px; padding: 20px; color: #fff; font-size: 1.1rem; font-family: inherit;
+            box-sizing: border-box; resize: vertical; margin-bottom: 20px;
+        }
+        textarea:focus { outline: none; border-color: var(--gold); }
+
+        .controls { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; }
+        button {
+            padding: 12px 24px; background: #1a1a1a; border: 1px solid var(--border); color: #ccc;
+            border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.3s;
+        }
+        button:hover { border-color: var(--gold); color: var(--gold); }
+        button.primary { background: var(--gold); color: #000; border: none; }
+        button.primary:hover { opacity: 0.9; }
+
+        /* FOOTER */
+        footer { text-align: center; padding: 50px 20px; border-top: 1px solid var(--border); margin-top: auto; font-size: 0.9rem; color: #666; background: #020202; }
+        .footer-links { display: flex; justify-content: center; gap: 30px; margin-bottom: 20px; }
+        .footer-links a { color: #888; text-decoration: none; transition: 0.3s; }
+        .footer-links a:hover { color: var(--gold); }
+        
+        @media (max-width: 768px) { nav { display: none; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo"><span>▲</span> WordPilot</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="counter.html">Word Counter</a>
+        <a href="case.html">Case Converter</a>
+        <a href="lorem.html">Lorem Ipsum</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h1>Case Converter</h1>
+    <p class="subtitle">Convert text to Uppercase, Lowercase, Title Case, and more instantly.</p>
+
+    <textarea id="inputText" placeholder="Type or paste your text here..."></textarea>
+
+    <div class="controls">
+        <button onclick="transformText('upper')">UPPERCASE</button>
+        <button onclick="transformText('lower')">lowercase</button>
+        <button onclick="transformText('title')">Title Case</button>
+        <button onclick="transformText('sentence')">Sentence case</button>
+        <button class="primary" onclick="copyText()">Copy Text</button>
+        <button onclick="document.getElementById('inputText').value = ''">Clear</button>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="contact.html">Contact Us</a>
+    </div>
+    &copy; 2025 WordPilot. Part of Codenify App Ecosystem.
+</footer>
+
+<script>
+    function transformText(type) {
+        let text = document.getElementById('inputText').value;
+        if(type === 'upper') text = text.toUpperCase();
+        if(type === 'lower') text = text.toLowerCase();
+        if(type === 'title') {
+            text = text.toLowerCase().split(' ').map(function(word) {
+                return (word.charAt(0).toUpperCase() + word.slice(1));
+            }).join(' ');
+        }
+        if(type === 'sentence') {
+            text = text.toLowerCase().replace(/(^\s*\w|[\.\!\?]\s*\w)/g, function(c){ return c.toUpperCase() });
+        }
+        document.getElementById('inputText').value = text;
+    }
+
+    function copyText() {
+        let textField = document.getElementById('inputText');
+        textField.select();
+        navigator.clipboard.writeText(textField.value);
+        alert("Text Copied!");
+    }
+</script>
+
+</body>
+</html>
